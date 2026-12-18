@@ -47,7 +47,7 @@ def build_message() -> EmailMessage:
     message.set_content(
         "Terlampir prakiraan cuaca terbaru.\n"
         f"Dibuat: {jakarta_time:%d-%m-%Y %H:%M} WIB\n"
-        "Email ini dikirim otomatis setiap hari sekitar pukul 06.27 WIB."
+        "Prakicu ini dikirim pada jam 06.10 WIB."
     )
 
     for path, content_type in ATTACHMENTS:
