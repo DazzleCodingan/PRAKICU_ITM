@@ -1,0 +1,319 @@
+{
+  "version": 1,
+  "preset_id": "custom_ramadhan_emerald",
+  "name": "Custom - Ramadhan Emerald Gold",
+  "mode": "custom",
+  "image_template": {
+    "path": "3.png"
+  },
+  "canvas": {
+    "width": 1080,
+    "height": 1920
+  },
+  "font": {
+    "family": "auto",
+    "custom_path": "",
+    "bold_path": ""
+  },
+  "custom_design": {
+    "background_type": "gradient",
+    "bg_image": "",
+    "bg_fit": "cover",
+    "bg_blur": 0,
+    "gradient_top": "#064E3B",
+    "gradient_bottom": "#022C22",
+    "gradient_overlay_opacity": 0.62,
+    "accent_color": "#38BDF8",
+    "header": {
+      "show": true,
+      "show_logo_pill": false,
+      "logo_pill_x": -30,
+      "logo_pill_y": 32,
+      "logo_pill_w": 285,
+      "logo_pill_h": 132,
+      "logo_pill_color": "#FFFFFF",
+      "logo_pill_opacity": 0.92,
+      "logo1_path": "",
+      "logo1_x": 24,
+      "logo1_y": 46,
+      "logo1_size": 104,
+      "logo2_path": "",
+      "logo2_x": 138,
+      "logo2_y": 46,
+      "logo2_size": 104,
+      "org_line1": "Ikatan Taruna Meteorologi",
+      "org_line1_x": 540,
+      "org_line1_y": 64,
+      "org_line1_size": 30,
+      "org_line1_color": "#A7F3D0",
+      "org_line1_align": "center",
+      "org_line2": "Sekolah Tinggi Meteorologi Klimatologi dan Geofisika",
+      "org_line2_x": 540,
+      "org_line2_y": 106,
+      "org_line2_size": 24,
+      "org_line2_color": "#A7F3D0",
+      "org_line2_align": "center",
+      "title": "Prakiraan Cuaca STMKG",
+      "title_x": 540,
+      "title_y": 195,
+      "title_size": 68,
+      "title_color": "#FFFFFF",
+      "title_align": "center",
+      "subtitle": "Berlaku",
+      "subtitle_x": 540,
+      "subtitle_y": 318,
+      "subtitle_size": 30,
+      "subtitle_color": "#A7F3D0",
+      "subtitle_align": "center",
+      "from_label": "Dari :",
+      "from_label_x": 58,
+      "from_label_y": 390,
+      "from_label_size": 30,
+      "from_label_color": "#FFFFFF",
+      "to_label": "Sampai :",
+      "to_label_x": 546,
+      "to_label_y": 390,
+      "to_label_size": 30,
+      "to_label_color": "#FFFFFF"
+    },
+    "table": {
+      "show": true,
+      "x": 58,
+      "y": 585,
+      "width": 964,
+      "height": 995,
+      "radius": 44,
+      "fill_color": "#05382B",
+      "fill_opacity": 0.88,
+      "border_color": "#F5D06B",
+      "border_width": 6,
+      "divider_show": true,
+      "divider_y": 732,
+      "divider_color": "#F5D06B",
+      "divider_width": 4,
+      "divider_margin_x": 54,
+      "header_show": true,
+      "header_y": 644,
+      "header_size": 33,
+      "header_color": "#FFFFFF",
+      "row_stripes": true,
+      "row_stripe_color": "#FFFFFF",
+      "row_stripe_opacity": 0.06,
+      "row_stripe_height": 84,
+      "headers": [
+        {
+          "text": "Waktu",
+          "x": 172,
+          "align": "center"
+        },
+        {
+          "text": "Cuaca",
+          "x": 332,
+          "align": "center"
+        },
+        {
+          "text": "Suhu",
+          "x": 486,
+          "align": "center"
+        },
+        {
+          "text": "Kelembaban",
+          "x": 674,
+          "align": "center"
+        },
+        {
+          "text": "Angin",
+          "x": 872,
+          "align": "center"
+        }
+      ]
+    },
+    "footer": {
+      "source_show": true,
+      "source_text": "Sumber : BMKG",
+      "source_x": 1020,
+      "source_y": 1612,
+      "source_size": 34,
+      "source_color": "#FFFFFF",
+      "source_align": "right",
+      "legend_show": true,
+      "legend_y": 1684,
+      "legend_icon_size": 54,
+      "legend_font_size": 14,
+      "legend_text_color": "#FFFFFF",
+      "legend_margin_x": 24,
+      "social_show": true,
+      "social_text": "@itm_stmkg",
+      "social_x": 540,
+      "social_y": 1852,
+      "social_pill_w": 240,
+      "social_pill_h": 54,
+      "social_pill_color": "#F5D06B",
+      "social_text_color": "#022C22",
+      "social_font_size": 26
+    }
+  },
+  "dates": {
+    "from": {
+      "show": true,
+      "x": 140,
+      "y": 390,
+      "row": 0,
+      "format": "{tanggal_id}  07:00 WIB",
+      "font_size": 30,
+      "color": "#FFFFFF",
+      "align": "left",
+      "bold": false
+    },
+    "to": {
+      "show": true,
+      "x": 674,
+      "y": 390,
+      "row": 8,
+      "format": "{tanggal_id}  07:00 WIB",
+      "font_size": 30,
+      "color": "#FFFFFF",
+      "align": "left",
+      "bold": false
+    }
+  },
+  "rows": {
+    "count": 8,
+    "start_row": 0,
+    "base_y": 790,
+    "step_y": 98
+  },
+  "columns": {
+    "time": {
+      "show": true,
+      "x": 172,
+      "y_positions": [
+        790,
+        888,
+        986,
+        1084,
+        1182,
+        1280,
+        1378,
+        1476
+      ],
+      "source": "fixed",
+      "fixed_labels": [
+        "07:00",
+        "10:00",
+        "13:00",
+        "16:00",
+        "19:00",
+        "22:00",
+        "01:00",
+        "04:00"
+      ],
+      "font_size": 38,
+      "color": "#FFFFFF",
+      "align": "center",
+      "bold": false
+    },
+    "weather_icon": {
+      "show": true,
+      "x": 282,
+      "y_positions": [
+        774,
+        872,
+        970,
+        1068,
+        1166,
+        1264,
+        1362,
+        1460
+      ],
+      "default_width": 100,
+      "rain_width": 130,
+      "rain_offset_x": -15,
+      "rain_offset_y": -10,
+      "remove_bg": true
+    },
+    "temperature": {
+      "show": true,
+      "x": 486,
+      "y_positions": [
+        790,
+        888,
+        986,
+        1084,
+        1182,
+        1280,
+        1378,
+        1476
+      ],
+      "font_size": 34,
+      "color": "#FFFFFF",
+      "align": "center",
+      "suffix": " °C",
+      "bold": false
+    },
+    "humidity": {
+      "show": true,
+      "x": 674,
+      "y_positions": [
+        790,
+        888,
+        986,
+        1084,
+        1182,
+        1280,
+        1378,
+        1476
+      ],
+      "font_size": 34,
+      "color": "#FFFFFF",
+      "align": "center",
+      "suffix": " %",
+      "bold": false
+    },
+    "wind_speed": {
+      "show": true,
+      "x": 858,
+      "y_positions": [
+        790,
+        888,
+        986,
+        1084,
+        1182,
+        1280,
+        1378,
+        1476
+      ],
+      "font_size": 34,
+      "color": "#FFFFFF",
+      "align": "left",
+      "unit_show": true,
+      "unit_text": " Kt",
+      "unit_mode": "inline",
+      "unit_x": 910,
+      "data_column": "Kecepatan Angin (knots)",
+      "bold": false
+    },
+    "wind_arrow": {
+      "show": true,
+      "mode": "relative",
+      "offset_x": -44,
+      "offset_y": 18,
+      "x": 790,
+      "y_positions": [
+        815,
+        912,
+        1012,
+        1107,
+        1207,
+        1305,
+        1400,
+        1500
+      ],
+      "size": 50,
+      "icon_path": "ikon_cuaca/ikon_arah_angin.png",
+      "tint_color": "#F5D06B",
+      "remove_bg": true
+    }
+  },
+  "extra_elements": []
+}

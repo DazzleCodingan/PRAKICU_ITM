@@ -1,151 +1,62 @@
-from PIL import Image, ImageDraw, ImageFont
+import argparse
+import json
+from pathlib import Path
+
 import pandas as pd
-import os
 
-base_dir = os.path.dirname(os.path.abspath(__file__))
-
-# ==== Baca file CSV ====
-file_path = os.path.join(base_dir, "prakiraan_cuaca.csv")
-df = pd.read_csv(file_path)
-print("Kolom di file:", df.columns.tolist())
-
-# ==== Fungsi ambil nilai ====
-def ambil_nilai(df, baris, kolom):
-    try:
-        nilai = df.iloc[baris][kolom]
-        if pd.isna(nilai):
-            return ""
-        return str(nilai).strip()
-    except:
-        return ""
-
-# ==== Fungsi paste ikon arah angin (centered & tidak dibulatkan) ====
-def paste_rotated_icon(base_img, icon_path, center_position, angle):
-    if os.path.exists(icon_path):
-        ikon_img = Image.open(icon_path).convert("RGBA").resize((50, 50))
-
-        # Rotasi ikon dengan pusat di tengah
-        ikon_img_rotated = ikon_img.rotate(-angle, expand=True)
-
-        # Hitung koordinat untuk penempatan supaya tetap center
-        icon_w, icon_h = ikon_img_rotated.size
-        center_x, center_y = center_position
-        paste_x = center_x - icon_w // 2
-        paste_y = center_y - icon_h // 2
-
-        base_img.paste(ikon_img_rotated, (paste_x, paste_y), ikon_img_rotated)
-    else:
-        print(f"Ikon arah tidak ditemukan: {icon_path}")
-
-# ==== Fungsi paste ikon cuaca ====
-def paste_ikon_cuaca(base_img, ikon_dir, position, ikon_filename, default_width=100):
-    ikon_filename = os.path.splitext(ikon_filename)[0] + ".png"
-    ikon_path = os.path.join(ikon_dir, ikon_filename)
-
-    if os.path.exists(ikon_path):
-        ikon_img = Image.open(ikon_path).convert("RGBA")
-
-        if "hujan" in ikon_filename.lower():
-            target_width = 130
-            offset_x = -15
-            offset_y = -10
-        else:
-            target_width = default_width
-            offset_x = 0
-            offset_y = 0
-
-        scale_ratio = target_width / ikon_img.width
-        target_height = int(ikon_img.height * scale_ratio)
-        ikon_img = ikon_img.resize((target_width, target_height), Image.LANCZOS)
-
-        x, y = position
-        base_img.paste(ikon_img, (x + offset_x, y + offset_y), ikon_img)
-    else:
-        print(f"Ikon cuaca tidak ditemukan: {ikon_path}")
-
-# ==== Siapkan gambar & font ====
-template_path = os.path.join(base_dir, "3.png")
-img = Image.open(template_path).convert("RGBA")
-draw = ImageDraw.Draw(img)
-
-font_path = (
-    "C:/Windows/Fonts/Bahnschrift.ttf"
-    if os.name == "nt"
-    else "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+from template_engine import (
+    BASE_DIR,
+    ensure_starter_presets,
+    load_active_config,
+    normalize_config,
+    render_forecast,
 )
-font = ImageFont.truetype(font_path, 34)
-header_font = ImageFont.truetype(font_path, 32)
 
-ikon_dir = os.path.join(base_dir, "ikon_cuaca")
-ikon_arah_path = os.path.join(ikon_dir, "ikon_arah_angin.png")
 
-# ==== Data posisi ====
-data = [
-    {"x": 134, "y": 390, "cell": (0, "Tanggal")},
-    {"x": 710, "y": 390, "cell": (8, "Tanggal")},
-    {"x": 450, "y": 795, "cell": (0, "Suhu (°C)")},
-    {"x": 450, "y": 895, "cell": (1, "Suhu (°C)")},
-    {"x": 450, "y": 990, "cell": (2, "Suhu (°C)")},
-    {"x": 450, "y": 1090, "cell": (3, "Suhu (°C)")},
-    {"x": 450, "y": 1185, "cell": (4, "Suhu (°C)")},
-    {"x": 450, "y": 1285, "cell": (5, "Suhu (°C)")},
-    {"x": 450, "y": 1380, "cell": (6, "Suhu (°C)")},
-    {"x": 450, "y": 1480, "cell": (7, "Suhu (°C)")},
-    {"x": 620, "y": 795, "cell": (0, "Kelembapan (%)")},
-    {"x": 620, "y": 895, "cell": (1, "Kelembapan (%)")},
-    {"x": 620, "y": 990, "cell": (2, "Kelembapan (%)")},
-    {"x": 620, "y": 1090, "cell": (3, "Kelembapan (%)")},
-    {"x": 620, "y": 1185, "cell": (4, "Kelembapan (%)")},
-    {"x": 620, "y": 1285, "cell": (5, "Kelembapan (%)")},
-    {"x": 620, "y": 1380, "cell": (6, "Kelembapan (%)")},
-    {"x": 620, "y": 1480, "cell": (7, "Kelembapan (%)")},
-    {"x": 850, "y": 795, "cell": (0, "Kecepatan Angin (knots)")},
-    {"x": 850, "y": 892, "cell": (1, "Kecepatan Angin (knots)")},
-    {"x": 850, "y": 992, "cell": (2, "Kecepatan Angin (knots)")},
-    {"x": 850, "y": 1087, "cell": (3, "Kecepatan Angin (knots)")},
-    {"x": 850, "y": 1187, "cell": (4, "Kecepatan Angin (knots)")},
-    {"x": 850, "y": 1285, "cell": (5, "Kecepatan Angin (knots)")},
-    {"x": 850, "y": 1380, "cell": (6, "Kecepatan Angin (knots)")},
-    {"x": 850, "y": 1480, "cell": (7, "Kecepatan Angin (knots)")},
-    {"x": 320, "y": 780, "cell": (0, "File Ikon")},
-    {"x": 320, "y": 867, "cell": (1, "File Ikon")},
-    {"x": 320, "y": 967, "cell": (2, "File Ikon")},
-    {"x": 320, "y": 1065, "cell": (3, "File Ikon")},
-    {"x": 320, "y": 1165, "cell": (4, "File Ikon")},
-    {"x": 320, "y": 1265, "cell": (5, "File Ikon")},
-    {"x": 320, "y": 1358, "cell": (6, "File Ikon")},
-    {"x": 320, "y": 1456, "cell": (7, "File Ikon")},
-]
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(
+        description="Render gambar Prakiraan.png berdasarkan prakiraan_cuaca.csv dan template_config.json."
+    )
+    parser.add_argument(
+        "--csv",
+        default=str(BASE_DIR / "prakiraan_cuaca.csv"),
+        help="Path file CSV data prakiraan cuaca.",
+    )
+    parser.add_argument(
+        "--config",
+        default="",
+        help="Path file JSON konfigurasi template (default: template_config.json).",
+    )
+    parser.add_argument(
+        "--output",
+        default=str(BASE_DIR / "Prakiraan.png"),
+        help="Path file PNG hasil render.",
+    )
+    return parser.parse_args()
 
-# ==== Plot ====
-for item in data:
-    x = item["x"]
-    y = item["y"]
-    baris, kolom = item["cell"]
-    teks = ambil_nilai(df, baris, kolom)
-    text_font = font
 
-    if kolom == "Tanggal":
-        jam = ambil_nilai(df, baris, "Jam")
-        teks = f"{teks}  {jam} WIB"
-        text_font = header_font
+def main() -> int:
+    args = parse_args()
+    csv_path = Path(args.csv)
+    output_path = Path(args.output)
 
-    if "File Ikon" not in kolom:
-        draw.text((x, y), teks, font=text_font, fill="white")
+    df = pd.read_csv(csv_path)
+    print("Kolom di file:", df.columns.tolist())
 
-    if "Kecepatan Angin" in kolom:
-        draw.text((910, y), "Kt", font=font, fill="white")
-        arah_angin = ambil_nilai(df, baris, "Arah Angin (°)")
-        try:
-            angle = float(arah_angin)  # ✅ Tidak dibulatkan
-            paste_rotated_icon(img, ikon_arah_path, (x - 60, y + 20), angle)  # ✅ Posisi ikon tengah
-        except:
-            print(f"Arah angin tidak valid di baris {baris}: {arah_angin}")
+    if args.config:
+        cfg_path = Path(args.config)
+        config = normalize_config(json.loads(cfg_path.read_text(encoding="utf-8")))
+        print(f"Menggunakan konfigurasi: {cfg_path}")
+    else:
+        ensure_starter_presets(BASE_DIR)
+        config = load_active_config(BASE_DIR)
+        print(f"Menggunakan template aktif: {config.get('name', 'Default')} (mode={config.get('mode', 'image')})")
 
-    if "File Ikon" in kolom:
-        paste_ikon_cuaca(img, ikon_dir, (x, y), teks)
+    img = render_forecast(config, df, BASE_DIR)
+    img.save(output_path)
+    print(f"Gambar prakiraan selesai: {output_path}")
+    return 0
 
-# ==== Simpan ====
-output_path = os.path.join(base_dir, "Prakiraan.png")
-img.save(output_path)
-print(f"Gambar prakiraan selesai: {output_path}")
+
+if __name__ == "__main__":
+    raise SystemExit(main())

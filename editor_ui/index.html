@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Studio Template Prakiraan Cuaca — ITM STMKG</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">ITM</div>
+      <div>
+        <div class="brand-title">Studio Template Prakicu</div>
+        <div class="brand-sub" id="dirtyIndicator">Tersimpan</div>
+      </div>
+    </div>
+
+    <div class="mode-switch" role="group" aria-label="Mode Template">
+      <button id="btnModeImage" class="mode-btn active" type="button">Template Gambar</button>
+      <button id="btnModeCustom" class="mode-btn" type="button">Desain Custom</button>
+    </div>
+
+    <div class="preset-bar">
+      <select id="presetSelect" title="Pilih Preset Template"></select>
+      <button id="btnSavePresetAs" class="btn btn-ghost" type="button" title="Simpan sebagai preset baru">+ Preset</button>
+      <button id="btnDeletePreset" class="btn btn-ghost btn-danger-text" type="button" title="Hapus preset aktif">Hapus</button>
+    </div>
+
+    <div class="actions">
+      <button id="btnUndo" class="btn btn-icon" type="button" title="Undo (Ctrl+Z)">↶</button>
+      <button id="btnRedo" class="btn btn-icon" type="button" title="Redo (Ctrl+Y)">↷</button>
+      <button id="btnSave" class="btn btn-secondary" type="button">Simpan Config</button>
+      <button id="btnGenerate" class="btn btn-primary" type="button">Generate Prakiraan.png</button>
+      <a id="btnDownload" class="btn btn-ghost" href="/api/download-output" download="Prakiraan.png" title="Download Prakiraan.png terakhir">⬇ PNG</a>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- LEFT SIDEBAR -->
+    <aside class="panel panel-left">
+      <nav class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="design" type="button">Desain</button>
+        <button class="tab-btn" data-tab="data" type="button">Posisi Data</button>
+        <button class="tab-btn" data-tab="extras" type="button">Tambahan</button>
+        <button class="tab-btn" data-tab="csv" type="button">Data CSV</button>
+      </nav>
+
+      <div class="panel-scroll">
+        <!-- TAB 1: DESAIN / TEMPLATE -->
+        <section id="tab-design" class="tab-pane active"></section>
+
+        <!-- TAB 2: POSISI DATA -->
+        <section id="tab-data" class="tab-pane"></section>
+
+        <!-- TAB 3: ELEMEN TAMBAHAN -->
+        <section id="tab-extras" class="tab-pane"></section>
+
+        <!-- TAB 4: DATA CSV -->
+        <section id="tab-csv" class="tab-pane"></section>
+      </div>
+    </aside>
+
+    <!-- CENTER STAGE -->
+    <section class="stage-wrap">
+      <div class="stage-toolbar">
+        <div class="tool-group">
+          <button id="btnZoomOut" class="btn btn-xs" type="button">−</button>
+          <button id="btnZoomFit" class="btn btn-xs" type="button">Fit</button>
+          <span id="zoomLabel" class="zoom-label">Fit</span>
+          <button id="btnZoomIn" class="btn btn-xs" type="button">+</button>
+        </div>
+
+        <div class="tool-group">
+          <span class="tool-caption">Drag:</span>
+          <button id="btnDragCol" class="btn btn-xs active" type="button" title="Geser seluruh kolom bersamaan">Kolom</button>
+          <button id="btnDragRow" class="btn btn-xs" type="button" title="Geser Y baris yang diklik saja">Per Baris</button>
+        </div>
+
+        <div class="tool-group">
+          <label class="toggle-chip"><input type="checkbox" id="chkOverlay" checked /> Kotak Drag</label>
+          <label class="toggle-chip"><input type="checkbox" id="chkGrid" /> Grid</label>
+          <label class="toggle-chip"><input type="checkbox" id="chkSnap" /> Snap 5px</label>
+        </div>
+
+        <div class="status-pill" id="renderStatus">Memuat...</div>
+      </div>
+
+      <div class="stage-viewport" id="stageViewport">
+        <div class="canvas-stage" id="canvasStage">
+          <img id="previewImg" alt="Preview Prakiraan Cuaca" draggable="false" />
+          <div id="gridLayer" class="grid-layer hidden"></div>
+          <div id="overlayLayer" class="overlay-layer"></div>
+          <div id="dragTooltip" class="drag-tooltip hidden"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT INSPECTOR -->
+    <aside class="panel panel-right">
+      <div class="inspector-header">
+        <span class="inspector-title">Inspektor Elemen</span>
+        <span class="inspector-hint" id="canvasDimBadge">1080 × 1920</span>
+      </div>
+      <div class="panel-scroll" id="inspectorBody"></div>
+      <div class="inspector-footer">
+        <strong>Tips:</strong> Klik & geser kotak di preview, atau pakai tombol panah keyboard (<code>↑↓←→</code> = 1px, <code>Shift+Panah</code> = 10px). Klik <strong>Simpan Config</strong> agar <code>POSISI.py</code> &amp; GitHub Actions otomatis memakai template ini.
+      </div>
+    </aside>
+  </main>
+
+  <input type="file" id="hiddenFileInput" class="hidden" />
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
